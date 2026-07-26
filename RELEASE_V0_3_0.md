@@ -6,16 +6,23 @@
 
 **Outcome access:** `false`.
 
+**Contract binding:** this certified release is governed by
+[`SPECIFICATION_V0_3_0.md`](SPECIFICATION_V0_3_0.md), whose SHA-256 is
+`b5a40488a8c2417f9f5f6cce4e556619d1ee38d437989aea7c021b2327a731c6`.
+The corrected architecture in `SPECIFICATION.md` does not apply
+retroactively.
+
 ## Functional scope
 
-Version 0.3.0 introduces the current universal state machine:
+Version 0.3.0 introduces the certified historical state machine:
 
 - explicit input-to-state timing;
 - leading warm-up exclusion and fail-closed internal gaps;
 - normalized discrepancy `Δ̃`;
 - monotone accumulated excess debt `A`;
 - bounded capacity `λ` with declared non-negative input `u_lambda`;
-- endogenous threshold and viability margin;
+- endogenous threshold and the historical balance coordinate then named
+  viability margin;
 - causal trailing-margin difference `G`;
 - deterministic periodic logical-order ring rebuilds;
 - read-only ring and capacity ledgers.
@@ -30,7 +37,7 @@ completed successfully:
 
 | Check | Result |
 |---|---:|
-| Python tests | 50 passed |
+| Python tests | 51 passed |
 | Rust tests | 11 passed |
 | Cross-language vectors | 13 passed |
 | Long adversarial trajectory | 66,000 emitted rows |
@@ -54,8 +61,16 @@ The artifact embeds the versions, environment, suite results, kernel and test
 hashes, golden-vector hashes, numerical maxima, mutation results and the
 normative specification hash.
 
+The runner recorded that specification by hash while it still occupied
+`SPECIFICATION.md`. The identical byte sequence now resides at
+`SPECIFICATION_V0_3_0.md`; advancing the active specification does not alter
+the sealed result. The historical JSON must not be regenerated or overwritten
+from a later contract epoch.
+
 ## Claim boundary
 
 This release certifies arithmetic, temporal alignment, fail-closed behavior
 and cross-language equivalence. It does not establish predictive or empirical
-value for any implementation.
+value for any implementation. Under the corrected contract epoch, it is a
+`K1` partial accumulation/capacity realization and does not emit a complete
+three-vertex viability regime.

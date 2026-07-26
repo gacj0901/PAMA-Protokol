@@ -1,9 +1,14 @@
 # PRAMA Protokol — Python reference
 
-The Python package is the executable reference for the universal projection
-defined in [`../SPECIFICATION.md`](../SPECIFICATION.md). It is domain-blind and
+The Python package is the executable reference for certified version `0.3.0`,
+defined in
+[`../SPECIFICATION_V0_3_0.md`](../SPECIFICATION_V0_3_0.md). It is
 self-contained: installation, execution and verification require no consumer
 repository.
+
+The corrected architecture in [`../SPECIFICATION.md`](../SPECIFICATION.md) is
+not yet implemented. Under that contract epoch, this package is a `K1` partial
+accumulation/capacity realization rather than a complete viability regime.
 
 ## Package boundary
 
@@ -42,8 +47,9 @@ delta, delta_tilde, e, xi, A, lambda, theta, M, G,
 u_lambda, sigma_op, valid, input_index, state_index
 ```
 
-with the recurrence, warm-up semantics and claim boundary fixed by the local
-specification.
+with the recurrence and warm-up semantics fixed by the archived `0.3.0`
+specification. `M` is the historical balance coordinate; the corrected
+contract does not identify it as a complete viability margin.
 
 ## Installation and verification
 

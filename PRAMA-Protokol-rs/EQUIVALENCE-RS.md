@@ -4,7 +4,8 @@
 
 **Reference:** the local Python v0.3.0 implementation
 
-**Normative contract:** [`../SPECIFICATION.md`](../SPECIFICATION.md)
+**Normative contract:**
+[`../SPECIFICATION_V0_3_0.md`](../SPECIFICATION_V0_3_0.md)
 
 **Joint result:**
 [`../results/v0_3_0_numeric_recertification.json`](../results/v0_3_0_numeric_recertification.json)

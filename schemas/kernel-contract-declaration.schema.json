@@ -1,0 +1,607 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gacj0901/PRAMA-Protokol/schemas/kernel-contract-declaration.schema.json",
+  "title": "PRAMA kernel contract declaration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kernel_contract_epoch",
+    "software_version",
+    "capability_level",
+    "kernel_executed",
+    "memory",
+    "inputs",
+    "parameters",
+    "observers",
+    "regime",
+    "observation_interface",
+    "substitutions",
+    "claim_boundary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "prama.kernel-declaration.v1"
+    },
+    "kernel_contract_epoch": {
+      "const": "prama.kernel-contract.2026-07-26"
+    },
+    "software_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "capability_level": {
+      "enum": [
+        "memory_only",
+        "capacity_partial",
+        "regime_complete"
+      ]
+    },
+    "kernel_executed": {
+      "type": "boolean"
+    },
+    "memory": {
+      "$ref": "#/$defs/memory"
+    },
+    "inputs": {
+      "$ref": "#/$defs/inputs"
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/parameter"
+      }
+    },
+    "observers": {
+      "$ref": "#/$defs/observers"
+    },
+    "regime": {
+      "$ref": "#/$defs/regime"
+    },
+    "observation_interface": {
+      "$ref": "#/$defs/observationInterface"
+    },
+    "substitutions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/substitution"
+      }
+    },
+    "claim_boundary": {
+      "$ref": "#/$defs/claimBoundary"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "capability_level": {
+            "const": "regime_complete"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "observers": {
+            "properties": {
+              "instantiation": {
+                "const": "implemented"
+              },
+              "accumulation": {
+                "const": "implemented"
+              },
+              "resolution": {
+                "const": "implemented"
+              }
+            }
+          },
+          "regime": {
+            "properties": {
+              "primary_codomain": {
+                "const": "simplex_delta2"
+              },
+              "gamma_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "phase_emitted": {
+                "const": true
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "claim_boundary": {
+            "properties": {
+              "complete_viability_regime_claimed": {
+                "const": false
+              }
+            }
+          },
+          "regime": {
+            "properties": {
+              "primary_codomain": {
+                "const": "partial_coordinates"
+              },
+              "gamma_version": {
+                "type": "null"
+              },
+              "phase_emitted": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "observation_interface": {
+            "properties": {
+              "status": {
+                "const": "nonconformant"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kernel_executed": {
+            "const": false
+          },
+          "observation_interface": {
+            "properties": {
+              "unit_invariance_passed": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "realized_class",
+        "order",
+        "exact_for_realized_class",
+        "exact_for_K_infinity",
+        "rates",
+        "weights",
+        "approximation"
+      ],
+      "properties": {
+        "realized_class": {
+          "enum": [
+            "K1",
+            "Km"
+          ]
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "exact_for_realized_class": {
+          "const": true
+        },
+        "exact_for_K_infinity": {
+          "const": false
+        },
+        "rates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "weights": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "approximation": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/approximation"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "realized_class": {
+                "const": "K1"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "order": {
+                "const": 1
+              },
+              "rates": {
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "weights": {
+                "minItems": 1,
+                "maxItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "order": {
+                "minimum": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "approximation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_class",
+        "target_kernel",
+        "expansion_order",
+        "horizon",
+        "error_norm",
+        "error_bound",
+        "bound_kind",
+        "fitting_procedure",
+        "fitting_partition",
+        "tail_treatment"
+      ],
+      "properties": {
+        "target_class": {
+          "const": "K_infinity"
+        },
+        "target_kernel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expansion_order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "horizon": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "error_norm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "error_bound": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bound_kind": {
+          "enum": [
+            "certified",
+            "measured"
+          ]
+        },
+        "fitting_procedure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fitting_partition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tail_treatment": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "inputStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "observed",
+            "not_applicable",
+            "unavailable"
+          ]
+        },
+        "referent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "omega",
+        "expected",
+        "u_lambda",
+        "sigma_op"
+      ],
+      "properties": {
+        "omega": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/inputStatus"
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "observed"
+                }
+              }
+            }
+          ]
+        },
+        "expected": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/inputStatus"
+            },
+            {
+              "properties": {
+                "status": {
+                  "const": "observed"
+                }
+              }
+            }
+          ]
+        },
+        "u_lambda": {
+          "$ref": "#/$defs/inputStatus"
+        },
+        "sigma_op": {
+          "$ref": "#/$defs/inputStatus"
+        }
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit_or_bin_scale",
+        "status",
+        "derivation_reference",
+        "calibration_partition",
+        "state_coupled"
+      ],
+      "properties": {
+        "value": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number"
+              }
+            }
+          ]
+        },
+        "unit_or_bin_scale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "instrument_choice",
+            "calibrated",
+            "structurally_derived"
+          ]
+        },
+        "derivation_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "calibration_partition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "state_coupled": {
+          "const": false
+        }
+      }
+    },
+    "observers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instantiation",
+        "accumulation",
+        "resolution"
+      ],
+      "properties": {
+        "instantiation": {
+          "enum": [
+            "implemented",
+            "absent"
+          ]
+        },
+        "accumulation": {
+          "enum": [
+            "implemented",
+            "absent"
+          ]
+        },
+        "resolution": {
+          "enum": [
+            "implemented",
+            "absent"
+          ]
+        }
+      }
+    },
+    "regime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_codomain",
+        "gamma_version",
+        "phase_emitted",
+        "phase_zero_tolerance",
+        "phase_unwrap_rule"
+      ],
+      "properties": {
+        "primary_codomain": {
+          "enum": [
+            "partial_coordinates",
+            "simplex_delta2"
+          ]
+        },
+        "gamma_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "phase_emitted": {
+          "type": "boolean"
+        },
+        "phase_zero_tolerance": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "phase_unwrap_rule": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "observationInterface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identifier",
+        "status",
+        "unit_invariance_passed",
+        "causal_estimator"
+      ],
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "conformant",
+            "nonconformant"
+          ]
+        },
+        "unit_invariance_passed": {
+          "type": "boolean"
+        },
+        "causal_estimator": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "substitution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "substitution_id",
+        "normative_object",
+        "realized_object",
+        "reason",
+        "property_preserved",
+        "property_lost",
+        "scope",
+        "claim_effect"
+      ],
+      "properties": {
+        "substitution_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normative_object": {
+          "type": "string",
+          "minLength": 1
+        },
+        "realized_object": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "property_preserved": {
+          "type": "string",
+          "minLength": 1
+        },
+        "property_lost": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_effect": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "claimBoundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "complete_viability_regime_claimed",
+        "scalar_projection_used",
+        "empirical_value_claimed"
+      ],
+      "properties": {
+        "complete_viability_regime_claimed": {
+          "type": "boolean"
+        },
+        "scalar_projection_used": {
+          "type": "boolean"
+        },
+        "empirical_value_claimed": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # PRAMA Protokol
 
-**A universal, domain-blind kernel for structural viability projection from
-observable behavior.**
+**A causal streaming kernel contract for conforming trajectory Observation
+Interfaces.**
 
 G.A.C.J. — ORCID: [0009-0009-5649-1359](https://orcid.org/0009-0009-5649-1359)
 
@@ -10,9 +10,11 @@ G.A.C.J. — ORCID: [0009-0009-5649-1359](https://orcid.org/0009-0009-5649-1359)
 
 ## Repository boundary
 
-This repository is the complete authority for the software contract it ships.
-Its normative definition is [`SPECIFICATION.md`](SPECIFICATION.md); no other
-repository is required to interpret, install, test or certify the kernel.
+This repository is the complete authority for the software contracts it ships.
+The corrected architecture is [`SPECIFICATION.md`](SPECIFICATION.md).
+The certified `0.3.0` executable remains bound to the byte-preserved
+[`SPECIFICATION_V0_3_0.md`](SPECIFICATION_V0_3_0.md). No external repository is
+required to interpret, install, test or certify either contract.
 
 Dependency direction is deliberately one-way:
 
@@ -26,10 +28,10 @@ preregistrations and empirical conclusions. They may reference a released
 Protokol version. This repository does not reference or summarize individual
 consumer projects and does not absorb their development history.
 
-## What the Protokol does
+## What the certified implementation does
 
-The Protokol maps a dimensionless observable stream and its strictly causal
-expectation onto a causal state trajectory:
+Version `0.3.0` maps a dimensionless observable stream and its strictly causal
+expectation onto a causal accumulation/capacity trajectory:
 
 ```text
        Observation Interface                         fixed kernel
@@ -38,9 +40,14 @@ raw data ───────────────────> Ω=(ω,ω̂,
 ```
 
 The projection accumulates discrepancy in `Ξ`, integrates excess debt in `A`,
-updates bounded capacity `λ`, derives the endogenous threshold `Θ(λ)`, and
-emits viability margin `M = Θ − Ξ` with causal margin trend `G`. A declared
+updates bounded capacity `λ`, derives the threshold `Θ(λ)`, and emits the
+historical balance coordinate `M = Θ − Ξ` with causal trend `G`. A declared
 non-negative input `uλ` can support capacity without erasing debt or memory.
+
+Under the corrected contract, this is a `K1` partial regime observer. It does
+not instrument independent instantiation and resolution, does not emit a
+complete regime in `Δ²`, and does not identify `M` as a viability margin
+without an additional domain theorem.
 
 The kernel contains no topology, mechanism, domain name, dataset or outcome.
 It is a measurement transform, not a phenomenon model.
@@ -61,9 +68,12 @@ See [`PRAMA-Protokol-py/EQUIVALENCE.md`](PRAMA-Protokol-py/EQUIVALENCE.md) and
 
 ## Status
 
-**Version `0.3.0`: causal batch/streaming kernel, fail-closed activation,
-periodic ring resummation and numerical ledgers implemented and jointly
-certified.**
+**Version `0.3.0`: causal batch/streaming `K1` accumulation/capacity kernel,
+fail-closed activation, periodic ring resummation and numerical ledgers
+implemented and jointly certified under its archived contract.**
+
+**Corrected contract epoch `prama.kernel-contract.2026-07-26`: specified but
+not yet implemented or certified.**
 
 Certification establishes that the included implementations execute the same
 contract. It does not establish predictive value, operational usefulness or
@@ -72,6 +82,9 @@ prospective evidence produced by a consumer.
 
 The append-only implementation incident record is
 [`ANOMALIES.md`](ANOMALIES.md).
+
+Future artifacts targeting the corrected epoch are governed by
+[`schemas/kernel-contract-declaration.schema.json`](schemas/kernel-contract-declaration.schema.json).
 
 The certified release record is
 [`RELEASE_V0_3_0.md`](RELEASE_V0_3_0.md).
@@ -95,18 +108,33 @@ cargo test
 
 Cross-language equivalence:
 
+The sealed `0.3.0` record is
+[`results/v0_3_0_numeric_recertification.json`](results/v0_3_0_numeric_recertification.json).
+Its specification hash resolves to `SPECIFICATION_V0_3_0.md`; do not overwrite
+that historical artifact from a later contract epoch.
+
+Corrected-contract schema:
+
 ```bash
-python scripts/certify_v0_3_0.py
+python -m pip install -r tests/requirements-kernel-contract.txt
+python -m pytest tests/test_kernel_contract_schema.py -q
 ```
 
 ## Consumer contract
 
-A consumer supplies four things only:
+A `0.3.0` consumer supplies:
 
 1. normalized dimensionless observations `omega`;
 2. a strictly causal expectation `expected`;
-3. optionally, a declared non-negative capacity input `u_lambda`;
-4. optionally, an independently defined operational-state mask `sigma_op`.
+3. a declared non-negative capacity input `u_lambda` when that branch has a
+   principled referent; and
+4. an independently defined operational-state mask `sigma_op` when it has a
+   principled referent.
+
+The `0.3.0` API still accepts historical numeric defaults. Under the corrected
+contract, `observed`, `not_applicable` and `unavailable` are distinct statuses:
+missing referents are not coerced to zero or false, and dependent branches do
+not execute.
 
 Leading expectation warm-up rows are excluded. Missing values after state
 emission begins fail closed and never simulate relaxation.
@@ -126,6 +154,8 @@ PRAMA Protokol does not, by itself:
 - define an operational intervention;
 - validate an Observation Interface;
 - turn implementation equivalence into empirical evidence.
+- turn a retained discrepancy or balance coordinate into complete viability;
+- represent a general `K∞` memory exactly with finite streaming state.
 
 Those statements are part of the normative contract, not disclaimers added
 after evaluation.

@@ -1,8 +1,13 @@
 # PRAMA Protokol — Rust core
 
-The Rust crate is the batch, streaming and CLI implementation of the universal
-kernel defined in [`../SPECIFICATION.md`](../SPECIFICATION.md). It is certified
+The Rust crate is the batch, streaming and CLI implementation of certified
+version `0.3.0`, defined in
+[`../SPECIFICATION_V0_3_0.md`](../SPECIFICATION_V0_3_0.md). It is certified
 against the Python reference included in this same repository.
+
+The corrected architecture in [`../SPECIFICATION.md`](../SPECIFICATION.md) is
+not yet implemented. Under that epoch, this crate realizes `K1` accumulation
+and partial capacity coordinates, not a complete three-vertex regime.
 
 ## Crate boundary
 
@@ -74,7 +79,7 @@ or operational value in any consuming domain.
 
 ## Scope discipline
 
-- kernel equations and temporal alignment are fixed by the local
+- kernel equations and temporal alignment are fixed by the archived `0.3.0`
   specification;
 - configuration is explicit and expressed in emitted stream bins;
 - no raw-data normalization or empirical threshold is embedded here;

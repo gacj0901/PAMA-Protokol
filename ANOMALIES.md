@@ -63,3 +63,23 @@ The post-0.3.0 tree binds `compliance` exclusively to `KernelConfigV3`,
 rejects compatibility configurations. The former implementation remains
 available only as `compliance_legacy`. No kernel recurrence or certified
 golden vector changed; this is a correction of the public verification surface.
+
+## Version 0.3.0 semantic scope exceeded its implemented observers
+
+The `0.3.0` specification described a universal structural-viability
+projection and named `M = Theta - Xi` a viability margin. The certified
+implementation realizes one exponential memory (`K1`) and an
+accumulation/capacity recurrence, but it does not independently instrument
+instantiation and resolution and therefore cannot emit the complete
+three-vertex regime. Optional inputs also collapsed absence into numeric or
+Boolean defaults, hiding whether a domain supplied a principled referent.
+
+The historical specification is preserved byte-for-byte as
+`SPECIFICATION_V0_3_0.md`; its recurrence, vectors and numerical certification
+are not rewritten. `SPECIFICATION.md` now defines corrected contract epoch
+`prama.kernel-contract.2026-07-26`: memory class is explicit, missing referents
+are typed, complete regime output has codomain `Delta^2`, substitutions are
+registered, determined domains may bypass the trajectory kernel, and the
+current implementation is labeled a partial observer. Executable conformance
+to the corrected epoch remains pending and requires a new version and joint
+recertification.
