@@ -1,7 +1,11 @@
 # PRAMA Protokol
 
-**A causal streaming kernel contract for conforming trajectory Observation
-Interfaces.**
+<p align="center">
+     <img src="assets/pp-logo.png" alt="Texto alternativo" width="600">
+</p>
+
+**A route-safe diagnostic contract: causal trajectory kernels when memory is
+required, direct projection when the feasible boundary is determined.**
 
 G.A.C.J. — ORCID: [0009-0009-5649-1359](https://orcid.org/0009-0009-5649-1359)
 
@@ -52,6 +56,23 @@ without an additional domain theorem.
 The kernel contains no topology, mechanism, domain name, dataset or outcome.
 It is a measurement transform, not a phenomenon model.
 
+## Corrected analysis routes
+
+The corrected epoch classifies each evaluated object before execution:
+
+| Route | Required interface | Primary result | Trajectory kernel |
+|---|---|---|---:|
+| `trajectory` | conforming Observation Interface \(O_D\) | retained state, partial coordinates or regime | admissible |
+| `determined` | complete direct Projection Interface \(P_D\) | invariant diagnostic, witness and certificate | prohibited |
+
+The routes are exclusive per artifact, not per physical system. A time series
+of directly derived margins may later become input to a separate trajectory
+study, but the instantaneous projection remains an independent result.
+
+See [`DOMAIN_ROUTING.md`](DOMAIN_ROUTING.md) for the decision guide and
+[`schemas/analysis-route-declaration.schema.json`](schemas/analysis-route-declaration.schema.json)
+for the executable envelope.
+
 ## Implementations
 
 This monorepository contains two implementations of the same contract:
@@ -83,7 +104,9 @@ prospective evidence produced by a consumer.
 The append-only implementation incident record is
 [`ANOMALIES.md`](ANOMALIES.md).
 
-Future artifacts targeting the corrected epoch are governed by
+Future artifacts targeting the corrected epoch are first governed by
+[`schemas/analysis-route-declaration.schema.json`](schemas/analysis-route-declaration.schema.json).
+Trajectory payloads additionally use
 [`schemas/kernel-contract-declaration.schema.json`](schemas/kernel-contract-declaration.schema.json).
 
 The certified release record is
@@ -117,10 +140,16 @@ Corrected-contract schema:
 
 ```bash
 python -m pip install -r tests/requirements-kernel-contract.txt
-python -m pytest tests/test_kernel_contract_schema.py -q
+python -m pytest tests/test_kernel_contract_schema.py tests/test_analysis_route_schema.py -q
+python scripts/validate_analysis_route.py path/to/artifact.json
 ```
 
 ## Consumer contract
+
+A corrected-epoch consumer first declares either `trajectory` or `determined`.
+It must not submit both payloads or pool their outputs as one diagnostic. The
+route declaration records the evaluated object, emission time, classification
+basis, justification and claim boundary.
 
 A `0.3.0` consumer supplies:
 
@@ -153,9 +182,10 @@ PRAMA Protokol does not, by itself:
 - estimate a probability or time to failure;
 - define an operational intervention;
 - validate an Observation Interface;
-- turn implementation equivalence into empirical evidence.
+- turn implementation equivalence into empirical evidence;
 - turn a retained discrepancy or balance coordinate into complete viability;
-- represent a general `K∞` memory exactly with finite streaming state.
+- represent a general `K∞` memory exactly with finite streaming state;
+- turn a direct determined projection into a trajectory-kernel result.
 
 Those statements are part of the normative contract, not disclaimers added
 after evaluation.
